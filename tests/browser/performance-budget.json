@@ -1,0 +1,9 @@
+{
+  "profile": {
+    "viewport": { "width": 375, "height": 812 },
+    "network": { "latencyMs": 150, "downloadBytesPerSecond": 200000, "uploadBytesPerSecond": 93750 }
+  },
+  "maxBytes": { "html": 5500, "css": 40000, "js": 300000, "font": 80000, "total": 430000 },
+  "maxDisplayMs": 4000,
+  "maxLayoutShift": 0.01
+}

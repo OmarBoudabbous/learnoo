@@ -281,6 +281,21 @@ Browser-side KaTeX is copied from the pinned npm package and served locally with
 
 The JSON laboratory is not TipTap. No server-side draft storage or approval behavior is simulated. See [fixture details](fixtures/README.md).
 
+### Mobile performance budget
+
+`tests/browser/performance-budget.spec.mjs` (part of `npm run test:browser`, so it runs in CI) loads `/lesson` with an empty cache at 375 × 812 under a throttled network (150 ms latency, 200 000 bytes/s down, 93 750 up; Chromium DevTools protocol) and fails when a value exceeds [`tests/browser/performance-budget.json`](../tests/browser/performance-budget.json):
+
+| Budget | Value | Measured 2026-11-27 |
+| --- | --- | --- |
+| HTML / CSS / JS / font bytes transferred | 5 500 / 40 000 / 300 000 / 80 000 | 4 875 / 36 119 / 275 245 / 71 688 |
+| Total bytes (also images and other same-origin files) | 430 000 | 389 317 |
+| Text and formulas displayed (`window.learnooMetrics` set by `math.js`) | 4 000 ms | 2 535–2 576 ms over 3 runs |
+| Cumulative layout shift | 0.01 | 0.00067 |
+
+Bytes are deterministic (the renderer serves files uncompressed, a worst case for production behind a compressing proxy) and include response headers. The display time is dominated by the throttled transfer of `katex.min.js`, so it is stable across machines; its budget keeps a margin for slower CI runners. The layout shift is not zero: KaTeX fonts arrive after the formulas are rendered and move the first paragraph's inline formula by about 4 px. Removing it means changing how KaTeX fonts load, which is outside the budget test.
+
+The test writes its measurement to `test-results/performance-budget.json`. To update a budget, run `npx playwright test performance-budget` three times, check the cause of the change, and edit the JSON and this table in the same pull request.
+
 ### Design foundations
 
 The reader consumes generated design tokens. Edit `web/design/tokens.json`, run `npm run design:build`, and rebuild the Go server. See [shared design exports](../web/design/README.md) for plain CSS and future Tailwind v4 Studio integration.
