@@ -57,6 +57,8 @@ function blockToEditor(n: LessonNode, path: string): JSONContent {
       return { type: n.type, attrs: { title: n.title ?? '' }, content: kids() };
     case 'solution':
       return { type: 'solution', content: kids() };
+    case 'hint':
+      return { type: 'hint', content: kids() };
     case 'displayMath':
       return { type: 'displayMath', attrs: { latex: n.text ?? '' } };
     case 'image':
@@ -101,7 +103,7 @@ export function editorToLesson(doc: JSONContent, meta: Metadata): ExportResult {
   return { document, errors };
 }
 
-const LABELS: Record<string, string> = { callout: 'Encadré', exercise: 'Exercice', solution: 'Solution', listItem: 'Élément de liste' };
+const LABELS: Record<string, string> = { callout: 'Encadré', exercise: 'Exercice', solution: 'Solution', hint: 'Indice', listItem: 'Élément de liste' };
 
 function blocksFromEditor(nodes: JSONContent[], errors: string[], where: string): LessonNode[] {
   const out: LessonNode[] = [];
@@ -141,6 +143,8 @@ function blockFromEditor(node: JSONContent, errors: string[], where: string): Le
       return container(node.type, attrs.title ? { title: String(attrs.title) } : {});
     case 'solution':
       return container('solution');
+    case 'hint':
+      return container('hint');
     case 'displayMath': {
       const latex = String(attrs.latex ?? '').trim();
       if (!latex) {

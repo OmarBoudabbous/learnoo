@@ -70,7 +70,7 @@ const STRING_NODE_KEYS = new Set(['type', 'text', 'title', 'lang', 'dir', 'src',
 const INLINE = new Set(['text', 'math', 'strong']);
 const INLINE_PARENTS = new Set(['paragraph', 'heading', 'strong']);
 const LEAVES = new Set(['text', 'math', 'displayMath']);
-const CONTAINERS = new Set(['paragraph', 'heading', 'strong', 'list', 'item', 'callout', 'exercise', 'solution']);
+const CONTAINERS = new Set(['paragraph', 'heading', 'strong', 'list', 'item', 'callout', 'exercise', 'solution', 'hint']);
 
 export class LessonError extends Error {}
 
@@ -147,6 +147,7 @@ export function validateLesson(doc: LessonDocument): string[] {
   let count = 0;
   const walk = (nodes: LessonNode[], parent: string, depth: number, path: string): string | null => {
     if (depth > MAX_DEPTH) return 'Imbrication trop profonde (12 niveaux maximum).';
+    let solutionSeen = false;
     for (const [i, n] of nodes.entries()) {
       const at = `${path}[${i}] (${n.type})`;
       if (++count > MAX_NODES) return `Trop de nœuds (${MAX_NODES} maximum).`;
@@ -157,6 +158,9 @@ export function validateLesson(doc: LessonDocument): string[] {
       if (parent === 'list' && n.type !== 'item') return `${at} : une liste ne contient que des éléments.`;
       if (n.type === 'item' && parent !== 'list') return `${at} : élément hors d’une liste.`;
       if (n.type === 'solution' && parent !== 'exercise') return `${at} : solution hors d’un exercice.`;
+      if (n.type === 'hint' && parent !== 'exercise') return `${at} : indice hors d’un exercice.`;
+      if (n.type === 'hint' && solutionSeen) return `${at} : indice après la solution.`;
+      if (n.type === 'solution') solutionSeen = true;
       if ((n.src && n.type !== 'image') || (n.alt && n.type !== 'image') || (n.caption && n.type !== 'image') || (n.videoId && n.type !== 'youtube')) return `${at} : attributs média inattendus.`;
       const children = n.children ?? [];
       if (LEAVES.has(n.type)) {

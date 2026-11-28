@@ -92,3 +92,23 @@ test('loading a video replaces the button and its notice with the player',async(
  expect(external.length).toBeGreaterThan(0);
  expect(external.every(u=>u.startsWith('https://www.youtube-nocookie.com/embed/'))).toBe(true);
 });
+test('hints are collapsed before the solution and open from the keyboard',async({page,request,baseURL})=>{
+ const p=t=>({type:'paragraph',children:[{type:'text',text:t}]});
+ const doc=structuredClone(fixture);doc.blocks=[{type:'exercise',title:'Exercice avec indices',children:[p('Question.'),{type:'hint',children:[p('Premier indice.')]},{type:'hint',children:[p('Second indice.')]},{type:'solution',children:[p('Solution complète.')]}]}];
+ const preview=await request.post('/preview',{data:doc});expect(preview.ok()).toBe(true);
+ const body=await preview.text();const headers=preview.headers();
+ await page.route(`${baseURL}/hint-test`,route=>route.fulfill({status:200,headers,body}));
+ await page.goto('/hint-test');
+ const exercise=page.locator('section.exercise');
+ expect(await exercise.locator(':scope > details').evaluateAll(els=>els.map(e=>e.className+':'+e.querySelector('summary').textContent))).toEqual(['hint:Voir un indice','hint:Voir un indice',':Voir la solution expliquée']);
+ const first=exercise.locator('details.hint').first();
+ await expect(first.getByText('Premier indice.')).toBeHidden();
+ await expect(exercise.getByText('Solution complète.')).toBeHidden();
+ await first.locator('summary').focus();await page.keyboard.press('Enter');
+ await expect(first).toHaveAttribute('open','');
+ await expect(first.getByText('Premier indice.')).toBeVisible();
+ await expect(exercise.getByText('Second indice.')).toBeHidden();
+ await expect(exercise.getByText('Solution complète.')).toBeHidden();
+ await page.keyboard.press('Space');
+ await expect(first).not.toHaveAttribute('open','');
+});

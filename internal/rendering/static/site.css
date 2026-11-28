@@ -44,6 +44,7 @@ figcaption { font-size: var(--learnoo-text-caption); color: var(--learnoo-color-
 .exercise { border-block-start: 2px solid var(--learnoo-color-brand); margin-block: var(--learnoo-space-10); padding-block-start: var(--learnoo-space-6); }
 .exercise h2 { margin-block-start: var(--learnoo-space-2); }
 details { border: 1px solid var(--learnoo-color-control-border); border-radius: var(--learnoo-radius-control); margin-block-start: var(--learnoo-space-5); padding: var(--learnoo-space-3) var(--learnoo-space-4); }
+.hint { border-style: dashed; }
 summary { cursor: pointer; font-weight: var(--learnoo-weight-emphasis); min-block-size: var(--learnoo-size-touch); padding-block: var(--learnoo-space-2); }
 button { font: inherit; font-weight: var(--learnoo-weight-emphasis); min-block-size: var(--learnoo-size-touch); padding: var(--learnoo-space-2) var(--learnoo-space-4); border: 1px solid var(--learnoo-color-brand); border-radius: var(--learnoo-radius-control); color: var(--learnoo-color-on-brand); background: var(--learnoo-color-brand); cursor: pointer; }
 button:hover:not(:disabled) { background: var(--learnoo-color-brand-hover); }

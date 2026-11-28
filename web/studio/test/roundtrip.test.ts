@@ -63,7 +63,7 @@ describe('editing produces the restricted format', () => {
     c().insertContent({ type: 'paragraph', attrs: { lang: 'ar', dir: 'rtl' }, content: [{ type: 'text', text: 'فقرة بالعربية مع ' }, { type: 'inlineMath', attrs: { latex: 'z=3+2i' } }] }).run();
     c().insertContent({ type: 'bulletList', content: [{ type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'premier' }] }] }, { type: 'listItem', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'second' }] }] }] }).run();
     c().insertContent({ type: 'callout', attrs: { title: 'Encadré technique' }, content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Note.' }] }] }).run();
-    c().insertContent({ type: 'exercise', attrs: { title: 'Exercice technique' }, content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Question.' }] }, { type: 'solution', content: [{ type: 'displayMath', attrs: { latex: 'x=1' } }] }] }).run();
+    c().insertContent({ type: 'exercise', attrs: { title: 'Exercice technique' }, content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Question.' }] }, { type: 'hint', content: [{ type: 'paragraph', content: [{ type: 'text', text: 'Indice.' }] }] }, { type: 'solution', content: [{ type: 'displayMath', attrs: { latex: 'x=1' } }] }] }).run();
     c().insertContent({ type: 'image', attrs: { src: '/static/complex-plane.svg', alt: 'Diagramme de test' } }).run();
     c().insertContent({ type: 'youtube', attrs: { title: 'Vidéo à choisir', videoId: '' } }).run();
     // An uploaded image placed at the end of the document, as the "Placer dans le texte" dialog does.

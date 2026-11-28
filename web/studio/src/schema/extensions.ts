@@ -165,7 +165,8 @@ const exercise = titled('Exercice');
 export const Exercise = Node.create({
   name: 'exercise',
   group: 'block',
-  content: '(block | solution)+',
+  // Hints come before the solution (lesson.ts and Go reject one after it).
+  content: '(block | hint)* (block | solution)*',
   defining: true,
   addAttributes: exercise.addAttributes,
   parseHTML: () => [
@@ -184,6 +185,17 @@ export const Solution = Node.create({
     { tag: 'details', contentElement: withoutFirst(':scope > summary') },
   ],
   renderHTML: () => ['div', { 'data-type': 'solution', class: 'studio-solution' }, ['p', { class: 'studio-node-label', contenteditable: 'false' }, 'Solution (repliée pour l’élève)'], ['div', { 'data-content': '' }, 0]],
+});
+
+export const Hint = Node.create({
+  name: 'hint',
+  content: 'block+',
+  defining: true,
+  parseHTML: () => [
+    { tag: 'div[data-type="hint"]', contentElement: 'div[data-content]' },
+    { tag: 'details.hint', contentElement: withoutFirst(':scope > summary'), priority: 60 },
+  ],
+  renderHTML: () => ['div', { 'data-type': 'hint', class: 'studio-hint' }, ['p', { class: 'studio-node-label', contenteditable: 'false' }, 'Indice (replié pour l’élève)'], ['div', { 'data-content': '' }, 0]],
 });
 
 /** The URL the Studio shows an image from: uploaded media through the author's route (GET /api/media/{id}). */
@@ -262,6 +274,7 @@ export const lessonExtensions: AnyExtension[] = [
   DisplayMath,
   Callout,
   Exercise,
+  Hint,
   Solution,
   LessonImage,
   YouTube,

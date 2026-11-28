@@ -13,6 +13,9 @@ export function Toolbar({ editor }: { editor: Editor }) {
       list: e.isActive('bulletList'),
       arText: e.isActive('lang', { lang: 'ar' }),
       frText: e.isActive('lang', { lang: 'fr' }),
+      // Only on blocks directly inside an exercise: elsewhere wrapIn would
+      // build a new exercise around the hint (in a solution, for example).
+      canHint: e.state.selection.$from.blockRange(e.state.selection.$to)?.parent.type.name === 'exercise' && e.can().wrapIn('hint'),
       canSolution: e.can().wrapIn('solution'),
       canUndo: e.can().undo(),
       canRedo: e.can().redo(),
@@ -48,6 +51,7 @@ export function Toolbar({ editor }: { editor: Editor }) {
       <div role="group" aria-label="Blocs">
         <B label="Encadré" onClick={() => editor.chain().focus().wrapIn('callout').run()} />
         <B label="Exercice" onClick={() => editor.chain().focus().wrapIn('exercise').run()} />
+        <B label="Indice" disabled={!state.canHint} onClick={() => editor.chain().focus().wrapIn('hint').run()} />
         <B label="Solution" disabled={!state.canSolution} onClick={() => editor.chain().focus().wrapIn('solution').run()} />
         <B label="Image de démonstration" onClick={() => insertAtom({ type: 'image', attrs: { src: ALLOWED_IMAGES[0], alt: '' } })} />
         <B label="Vidéo YouTube" onClick={() => insertAtom({ type: 'youtube', attrs: { title: '', videoId: '' } })} />

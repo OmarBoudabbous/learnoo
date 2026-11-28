@@ -127,6 +127,7 @@ func Validate(doc Document) error {
 		if depth > 12 {
 			return errors.New("content nesting exceeds limit")
 		}
+		solutionSeen := false
 		for _, n := range nodes {
 			count++
 			if count > 500 {
@@ -155,6 +156,15 @@ func Validate(doc Document) error {
 			if n.Type == "solution" && parent != "exercise" {
 				return errors.New("solution outside exercise")
 			}
+			if n.Type == "hint" && parent != "exercise" {
+				return errors.New("hint outside exercise")
+			}
+			if n.Type == "hint" && solutionSeen {
+				return errors.New("hint after solution")
+			}
+			if n.Type == "solution" {
+				solutionSeen = true
+			}
 			if n.Src != "" && n.Type != "image" || n.Alt != "" && n.Type != "image" || n.Caption != "" && n.Type != "image" || n.VideoID != "" && n.Type != "youtube" {
 				return errors.New("unexpected media attributes")
 			}
@@ -166,7 +176,7 @@ func Validate(doc Document) error {
 				if (n.Type == "math" || n.Type == "displayMath") && len(n.Text) > 2000 {
 					return errors.New("formula too long")
 				}
-			case "paragraph", "heading", "strong", "list", "item", "callout", "exercise", "solution":
+			case "paragraph", "heading", "strong", "list", "item", "callout", "exercise", "solution", "hint":
 				if n.Text != "" || len(n.Children) == 0 {
 					return errors.New("container requires children, not text")
 				}

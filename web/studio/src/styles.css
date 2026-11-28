@@ -163,9 +163,10 @@ img.ProseMirror-separator { display: inline !important; border: none !important;
 /* Long formulas scroll inside their block, as in the reader (beats ProseMirror's atom white-space rule). */
 .studio-editor .studio-math-block { white-space: pre; overflow-wrap: normal; }
 .studio-math-block { display: block; padding: var(--learnoo-space-2); margin-block: var(--learnoo-space-2); overflow-x: auto; white-space: pre; text-align: start; }
-.studio-callout, .studio-exercise, .studio-solution, .studio-video, .studio-image { margin-block: var(--learnoo-space-3); padding: var(--learnoo-space-2) var(--learnoo-space-3); border-inline-start: 4px solid var(--learnoo-color-brand); background: var(--learnoo-color-surface-subtle); border-radius: 4px; }
+.studio-callout, .studio-exercise, .studio-solution, .studio-hint, .studio-video, .studio-image { margin-block: var(--learnoo-space-3); padding: var(--learnoo-space-2) var(--learnoo-space-3); border-inline-start: 4px solid var(--learnoo-color-brand); background: var(--learnoo-color-surface-subtle); border-radius: 4px; }
 .studio-exercise { border-inline-start-color: var(--learnoo-color-success-text); }
 .studio-solution { background: var(--learnoo-color-surface); border-inline-start-color: var(--learnoo-color-muted); }
+.studio-hint { background: var(--learnoo-color-surface); border-inline-start-style: dashed; border-inline-start-color: var(--learnoo-color-muted); }
 .studio-node-label { margin: 0; font-size: var(--learnoo-text-caption); font-weight: var(--learnoo-weight-emphasis); color: var(--learnoo-color-muted); user-select: none; }
 .studio-image img { max-width: 100%; height: auto; }
 .studio-image-uploaded img { max-height: 20rem; object-fit: contain; }

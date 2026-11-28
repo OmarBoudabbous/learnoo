@@ -558,5 +558,65 @@
   "name": "empty caption on a paragraph (same as absent)",
   "valid": true,
   "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"paragraph\", \"caption\": \"\", \"children\": [{\"type\": \"text\", \"text\": \"x\"}]}]}"
+ },
+ {
+  "name": "exercise with one hint before the solution",
+  "valid": true,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}]}]}"
+ },
+ {
+  "name": "exercise with several hints and a solution",
+  "valid": true,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice 1\"}]}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice 2\"}]}]}, {\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Relance\"}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice 3\"}]}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}]}]}"
+ },
+ {
+  "name": "exercise with a hint and no solution",
+  "valid": true,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}]}]}"
+ },
+ {
+  "name": "hint with list and display math",
+  "valid": true,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"list\", \"children\": [{\"type\": \"item\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Étape\"}]}]}]}, {\"type\": \"displayMath\", \"text\": \"x^2\"}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}]}]}"
+ },
+ {
+  "name": "hint outside exercise",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}]}"
+ },
+ {
+  "name": "hint inside callout",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"callout\", \"title\": \"Encadré\", \"children\": [{\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}]}]}"
+ },
+ {
+  "name": "hint after the solution",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}]}]}"
+ },
+ {
+  "name": "hint between two solutions",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}]}]}"
+ },
+ {
+  "name": "hint nested in solution",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}]}]}]}"
+ },
+ {
+  "name": "hint nested in hint",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"children\": [{\"type\": \"hint\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Indice\"}]}]}]}]}]}"
+ },
+ {
+  "name": "empty hint",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"children\": []}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}]}]}"
+ },
+ {
+  "name": "hint with text",
+  "valid": false,
+  "source": "{\"schemaVersion\": 1, \"title\": \"Test technique\", \"language\": \"fr\", \"status\": \"unreviewed\", \"objective\": \"\", \"blocks\": [{\"type\": \"exercise\", \"title\": \"Exercice\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Question\"}]}, {\"type\": \"hint\", \"text\": \"x\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"a\"}]}]}, {\"type\": \"solution\", \"children\": [{\"type\": \"paragraph\", \"children\": [{\"type\": \"text\", \"text\": \"Solution\"}]}]}]}]}"
  }
 ]

@@ -599,6 +599,37 @@ test('the preview typesets display math and keeps a malformed formula readable a
   expect(problems).toEqual([]);
 });
 
+test('an author adds a hint inside an exercise, before its solution; the preview and the saved revision keep the order', async ({ page, baseURL }) => {
+  const problems = watch(page, baseURL);
+  await signIn(page, author);
+  await newLesson(page, { title: 'TEST Indices' });
+  const hintButton = page.getByRole('button', { name: 'Indice', exact: true });
+  await editor(page).click();
+  await page.keyboard.type('Question de test.');
+  await expect(hintButton).toBeDisabled();
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Indice de test.');
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('Solution de test.');
+  await page.keyboard.press('ControlOrMeta+a');
+  await page.getByRole('button', { name: 'Exercice', exact: true }).click();
+  await editor(page).getByText('Indice de test.').click();
+  await expect(hintButton).toBeEnabled();
+  await hintButton.click();
+  await editor(page).getByText('Solution de test.').click();
+  await page.getByRole('button', { name: 'Solution', exact: true }).click();
+  await expect(hintButton).toBeDisabled();
+  await expect(editor(page).locator('.studio-hint')).toContainText('Indice (replié pour l’élève)');
+  await page.getByRole('button', { name: 'Prévisualiser' }).first().click();
+  const preview = page.getByTestId('lesson-preview');
+  expect(await preview.locator('section.exercise > details').evaluateAll((els) => els.map((e) => `${e.className}:${e.querySelector('summary').textContent}`))).toEqual(['hint:Voir un indice', ':Voir la solution expliquée']);
+  await save(page);
+  const revision = await openRevision(page);
+  const exercise = revision.content.blocks.find((b) => b.type === 'exercise');
+  expect(exercise.children.map((c) => c.type)).toEqual(['paragraph', 'hint', 'solution']);
+  expect(problems).toEqual([]);
+});
+
 test('a page never shows another account’s lessons after someone else signs in on the same browser', async ({ page, context, baseURL }) => {
   const problems = watch(page, baseURL);
   await signIn(page, authorTwo);

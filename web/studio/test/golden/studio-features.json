@@ -129,6 +129,20 @@
                       ]
                     },
                     {
+                      "type": "hint",
+                      "children": [
+                        {
+                          "type": "paragraph",
+                          "children": [
+                            {
+                              "type": "text",
+                              "text": "Indice."
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
                       "type": "solution",
                       "children": [
                         {
