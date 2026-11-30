@@ -43,3 +43,23 @@ For each requirement record the application URL/action, implementation PR, revie
 Read the product spec and inspect current GitHub state first. Preserve in-flight submission-audit, catalogue, memory, proxy and caching work. Convert this map into small assigned issues and PRs; do not duplicate existing ones. Use isolated worktrees, independent review, focused tests, CI and dependency-ordered merges under the maintainer's actual authorization. The maintainer's scoped autonomy exception (DECISIONS.md, 2026-11-26) authorizes continuing eligible dependent slices of this backlog without a per-slice approval checkpoint; it grants no deployment, release, legal or curriculum-approval permission.
 
 When an external gate blocks a slice, proceed with independent work and TEST fixtures. When the spec has a genuine ambiguity, propose a concrete default and record it; do not invent legal/educational validation. Report course-management and student-discovery completeness separately from backend/editorial completeness.
+
+## Integration record
+
+This section is a history of merges into `develop`. It is appended as each slice lands. Live status, review findings and remaining work stay on GitHub, in the issues and PRs. Acceptance evidence is in [LMS_ACCEPTANCE.md](LMS_ACCEPTANCE.md) once B12 lands. Each slice is squash-merged after independent review and CI on its final head. Its tree is checked against the locally rehearsed integration of all slices.
+
+| Slice | Issue | PR | develop commit | Issue state at merge |
+| --- | --- | --- | --- | --- |
+| LMS-B01 contract | #91 | #90 | 3146021 | closed |
+| LMS-B02 curriculum (0013) | #92 | #106 | fe827b2 | closed |
+| LMS-B03 course drafts (0014) | #93 | #109 | 0dc26f9 | closed: criteria met |
+| LMS-B05 Studio course drafting | #95 | #112 | eb0e23b | open: the newer-revision notice, amendment and author-side submission arrive with B06 (#116); the A03 account-switch browser test arrives with B12 (#119) |
+| LMS-B04 course review and publication (0015) | #94 | #113 | 63beb9e | closed: criteria met (the Studio screens are B06, #96) |
+| LMS-B10 administration (0016) | #100 | #114 | 6c494f7 | open: teacher access requests not built; real teacher intake waits on contributor terms |
+| LMS-B06 Studio course review, publication and recovery screens | #96 | #116 | 79731f5 | closed: criteria met (also delivers #95's author-side submission and amendment) |
+| LMS-B08 student home and course reading (0017) | #98 | #117 | ed5d004 | open: criteria met by #117; closes once its dependency B07 (#115) lands |
+| LMS-B07 public homepage, catalogue and course overviews | #97 | #115 | 9271942 | closed: criteria met (#98 closed with it) |
+| LMS-B09 French and Arabic interface, accessibility | #99 | #118 | 97a4366 | open: native-speaker Arabic review and screen-reader check by a person; physical-phone sign-off stays with #4 |
+| LMS-B12 acceptance evidence and readiness checks | #102 | #119 | b932e6a | open: human sign-off, shared-server rehearsal (#10), pilot (#11) and other external gates |
+
+The final automated acceptance run on `develop` b932e6a passed: Go (24 packages, race), upgrade, backup and restore, the Studio, and the browser suite (49/49, run twice). The Docker/proxy check was not run on that commit. Details are in [LMS_ACCEPTANCE.md](LMS_ACCEPTANCE.md#run-on-the-merged-develop-commit).

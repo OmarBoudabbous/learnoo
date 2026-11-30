@@ -13,6 +13,8 @@ import (
 	"time"
 
 	"github.com/hadden-me/learnoo/internal/catalogue"
+	"github.com/hadden-me/learnoo/internal/coursetest"
+	"github.com/hadden-me/learnoo/internal/lessons"
 	"github.com/hadden-me/learnoo/internal/permissions"
 	"github.com/hadden-me/learnoo/internal/server"
 )
@@ -67,6 +69,23 @@ func TestBrowserReaderServer(t *testing.T) {
 	f.setName(f.newUser("test-reviewer-b", f.subject, permissions.Reviewer).id, "TEST Relectrice Nadia")
 	f.setName(f.newUser("test-reviewer-physique", other, permissions.Reviewer).id, "TEST Relecteur Physique")
 	f.setName(f.newUser("test-author-reviewer", f.subject, permissions.Author, permissions.Reviewer).id, "TEST Autrice relectrice")
+	// The Studio course review spec (tests/browser-reader/course-review.spec.mjs):
+	// test-svt has exactly two reviewers, both authors, so that a course of
+	// one including a lesson of the other has no eligible reviewer (LMS-A12).
+	svt := f.newSubject("test-svt")
+	f.setName(f.newUser("test-svt-a", svt, permissions.Author, permissions.Reviewer).id, "TEST Auteur SVT Anis")
+	f.setName(f.newUser("test-svt-b", svt, permissions.Author, permissions.Reviewer).id, "TEST Autrice SVT Bochra")
+	// Accounts for the administration tests (tests/browser-reader/
+	// admin.spec.mjs), used by no other test: a signed-up account without
+	// permissions that an administrator makes a reviewer, and an author that
+	// an administrator disables and enables again.
+	f.setName(f.newUser("test-onboard", 0).id, "TEST Enseignant à intégrer")
+	f.setName(f.newUser("test-suspend", 0, permissions.Author).id, "TEST Compte à suspendre")
+
+	// The course lifecycle spec (tests/browser-reader/course-admin.spec.mjs):
+	// an owner whose course is archived, restored and transferred to an heir.
+	f.setName(f.newUser("test-lifecycle-owner", 0, permissions.Author).id, "TEST Propriétaire Hédi")
+	f.setName(f.newUser("test-lifecycle-heir", 0, permissions.Author).id, "TEST Héritière Ines")
 	ch := f.chapter(f.subject, "test-chapter")
 	// A second chapter with no lessons, retired by the course chapter
 	// retirement spec without affecting the specs that use test-chapter.
@@ -83,11 +102,46 @@ func TestBrowserReaderServer(t *testing.T) {
 	if _, _, _, err := cat.SetChapterNames(context.Background(), testOperator, "test-math", "test-chapter", &chFr, &chAr); err != nil {
 		t.Fatal(err)
 	}
-	f.publish(f.approved(0, richDoc("TEST Équations et nombres complexes"), "fr", &ch))
+	rich := f.publish(f.approved(0, richDoc("TEST Équations et nombres complexes"), "fr", &ch))
+	seedBrowserCatalogue(f, ch, rich) // public catalogue journey (public.spec.mjs)
 	f.publish(f.approved(0, readerDoc("TEST درس تجريبي", "ar",
 		para(text("نص تجريبي يحتوي على صيغة "), map[string]any{"type": "math", "text": `\sqrt{a^2 + b^2}`}),
 		map[string]any{"type": "displayMath", "text": `\lim_{n \to +\infty} \left(1 + \frac{1}{n}\right)^n = e`},
 	), "ar", &ch))
+	// LMS-B08 course journey (tests/browser-reader/course.spec.mjs): a TEST
+	// course author's three published lessons in a published TEST course of
+	// two modules, and a TEST student account with the test password.
+	courseAuthor := f.newUser("test-course-author", f.subject, permissions.Author)
+	f.setName(courseAuthor.id, "TEST Auteur de cours")
+	var steps []coursetest.Step
+	for _, n := range []string{"un", "deux", "trois"} {
+		rev, err := f.ls.CreateLesson(context.Background(), courseAuthor.id, lessons.NewLesson{SubjectID: f.subject, Language: "fr",
+			Fields: lessons.Fields{Content: readerDoc("TEST Leçon de cours "+n, "fr", para(text("Corps de la leçon de cours "+n+"."))), ChapterID: &ch}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if rev, err = f.ls.Submit(context.Background(), courseAuthor.id, rev.ID, rev.Version); err != nil {
+			t.Fatal(err)
+		}
+		if rev, err = f.rs.Approve(context.Background(), f.reviewer.id, rev.ID, ""); err != nil {
+			t.Fatal(err)
+		}
+		f.publish(rev)
+		steps = append(steps, coursetest.Step{LessonID: rev.LessonID, RevisionID: rev.ID, Title: "TEST Étape " + n})
+	}
+	spec := f.courseSpec("TEST Cours de nombres complexes",
+		coursetest.Module{Title: "TEST Premier module", Steps: steps[:2]}, coursetest.Module{Title: "TEST Second module", Steps: steps[2:]})
+	spec.Owner = courseAuthor.id
+	coursetest.Publish(t, f.db, spec)
+	f.setName(f.newUser("test-course-student", 0).id, "TEST Élève cours")
+	// The LMS acceptance journeys (tests/browser-reader/acceptance-lms.spec.mjs),
+	// used by no other test: a teacher (the journey grants and revokes their
+	// reviewer permission on test-math itself, so that the self-review
+	// refusal is shown to them), and one student per interface language.
+	f.setName(f.newUser("test-acc-teacher", f.subject, permissions.Author).id, "TEST Enseignante Amal")
+	f.setName(f.newUser("test-acc-student-fr", 0).id, "TEST Élève Yasmine")
+	f.setName(f.newUser("test-acc-student-ar", 0).id, "TEST Élève Sami")
+
 	token, _, err := f.inv.Issue(context.Background(), "browser-student@example.test", "test-operator@test-host", time.Hour)
 	if err != nil {
 		t.Fatal(err)
